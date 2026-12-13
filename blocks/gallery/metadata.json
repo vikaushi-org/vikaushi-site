@@ -1,0 +1,27 @@
+{
+  "variantName": "gallery",
+  "baseBlock": "columns",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link",
+    "purpose": "Photo grid (CSS-only block)"
+  },
+  "contentPattern": {
+    "structure": "rows of image cells (picture or img in p); the last row may hold a wide image"
+  },
+  "options": [
+    {
+      "class": "image-strip",
+      "label": "Image Strip (Covered by the existing block; catalog naming alias only, no CSS: the default gallery photo grid)"
+    }
+  ],
+  "memberVariantIds": [
+    "v_0b25b81b10e5"
+  ],
+  "usage": "Authored as \"Gallery\". The catalog \"image-strip\" variant is the existing photo grid; no class is needed. JS is a no-op stub.",
+  "reuseGuidance": "Use for photo grids. Do not add an \"image-strip\" class; the base block already renders it."
+}

@@ -1,0 +1,37 @@
+{
+  "variantName": "cards",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link + image + heading + text",
+    "purpose": "Grid of cards; each row is one card with an optional image cell and a body cell (tag pill, heading, text, link). The whole card is wrapped in its link"
+  },
+  "contentPattern": {
+    "structure": "image cell (picture or img in p) + body cell (optional first-paragraph tag pill, h3/h5 heading with link, description, optional author/meta line)"
+  },
+  "options": [
+    {
+      "class": "cards-article",
+      "label": "Article (image + body grid with hover effects)"
+    },
+    {
+      "class": "cards-feature",
+      "label": "Feature (text-only glass cards, for dark sections)"
+    },
+    {
+      "class": "light",
+      "label": "Light (Covered by the existing block; catalog naming alias only, no CSS: cards-article placed in a secondary section)"
+    }
+  ],
+  "memberVariantIds": [
+    "v_76e0d2a39576",
+    "v_a8d095b38311",
+    "v_cf8973ed79d8"
+  ],
+  "usage": "Authored as \"Cards (cards-article)\" or \"Cards (cards-feature)\". The catalog \"light\" variant is cards-article inside a section with style \"secondary\"; the beige background comes from the section style, not the block.",
+  "reuseGuidance": "Use cards-article for story/article teasers and cards-feature for text-only feature lists on dark sections. Do not add a \"light\" class; set the section style instead."
+}

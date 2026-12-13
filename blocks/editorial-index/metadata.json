@@ -1,0 +1,22 @@
+{
+  "variantName": "editorial-index",
+  "baseBlock": "columns",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + text",
+    "purpose": "Numbered editorial list with large accent numbers (CSS-only block)"
+  },
+  "contentPattern": {
+    "structure": "one row per item: number cell + content cell (heading and text)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_01d0a945b96d"
+  ],
+  "usage": "Authored as \"Editorial Index\". JS is a no-op stub; all layout is in CSS.",
+  "reuseGuidance": "Use for ordered editorial lists (top-N guides). Keep the number in its own cell."
+}

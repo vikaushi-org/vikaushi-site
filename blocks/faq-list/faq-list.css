@@ -1,0 +1,239 @@
+/* stylelint-disable no-descending-specificity -- section header + block selectors */
+
+/* FAQ List — Expandable FAQ items with rounded pill borders */
+
+.faq-list {
+  /* source: block fills its section container (1152px desktop); width comes from the section */
+  --faq-max-width: none;
+
+  /* source: question is 18px at every width (body-font-size-m is 16px on mobile) */
+  --faq-question-font-size: 18px;
+  --faq-question-font-weight: 600;
+  --faq-answer-color: var(--text-color-subtle, #3d4f45);
+  --faq-border-color: var(--border-color-light, #ddd8cf);
+  --faq-accent-color: var(--accent-color, #e8651a);
+  --faq-hover-bg: var(--light-color, #f0ece4);
+  --faq-question-padding: var(--gap-md) var(--gap-lg);
+  --faq-answer-padding: 0 var(--gap-lg) var(--gap-md);
+  --faq-heading-margin-bottom: var(--gap-xl);
+
+  max-width: var(--faq-max-width);
+  margin: 0 auto;
+  padding: 0;
+  font-family: var(--body-font-family);
+}
+
+/* --- Header row: heading + link side-by-side --- */
+
+/* When heading is inside the block (boilerplate pattern) */
+.faq-list > div:first-child {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--gap-md) var(--gap-lg);
+  margin-bottom: var(--faq-heading-margin-bottom);
+}
+
+.faq-list > div:first-child > div:first-child {
+  flex: 1 1 auto;
+}
+
+.faq-list > div:first-child h2 {
+  margin: 0;
+  font-family: var(--heading-font-family);
+}
+
+.faq-list > div:first-child a {
+  font-family: var(--heading-font-family);
+  font-size: var(--body-font-size-s);
+  font-weight: 700;
+  letter-spacing: var(--text-link-letter-spacing);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: var(--text-link-underline-offset);
+  white-space: nowrap;
+  color: var(--text-color);
+}
+
+/* When heading is in section default-content-wrapper (EDS import pattern) */
+.faq-list-container > .default-content-wrapper {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--gap-md) var(--gap-lg);
+
+  /* same width as the block: the section container (narrow sections still narrow it) */
+  max-width: var(--container-max-width);
+  margin: 0 auto var(--faq-heading-margin-bottom, 32px);
+}
+
+.faq-list-container > .default-content-wrapper h2 {
+  margin: 0;
+  flex: 1 1 auto;
+}
+
+/* source: 32px from section heading to the list = the heading row's margin-bottom alone
+   (drop the global 12px heading margin and the 48px wrapper-after-default-content margin) */
+main .section.faq-list-container > .default-content-wrapper h2 {
+  margin-bottom: 0;
+}
+
+main > .section.faq-list-container > .default-content-wrapper + .faq-list-wrapper {
+  margin-top: 0;
+}
+
+.faq-list-container > .default-content-wrapper p {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.faq-list-container > .default-content-wrapper a {
+  font-family: var(--heading-font-family);
+  font-size: var(--body-font-size-s);
+  font-weight: 700;
+  letter-spacing: var(--text-link-letter-spacing);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: var(--text-link-underline-offset);
+  white-space: nowrap;
+  color: var(--text-color);
+}
+
+/* Reset button styling on links inside FAQ section header */
+.faq-list-container > .default-content-wrapper a.button:any-link {
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  text-decoration: underline;
+  padding: 0;
+  margin: 0;
+  font-family: var(--heading-font-family);
+  font-size: var(--body-font-size-s);
+  font-weight: 700;
+  letter-spacing: var(--text-link-letter-spacing);
+  color: var(--text-color);
+}
+
+.faq-list-container > .default-content-wrapper a.button:hover {
+  transform: none;
+  box-shadow: none;
+  background: none;
+}
+
+/* --- FAQ item (details element) — rounded pill with hover accent --- */
+.faq-list details {
+  border: 1px solid var(--faq-border-color);
+  border-radius: 16px;
+  overflow: hidden;
+
+  /* source: 12px after every item, the last included (adds to the section's bottom space) */
+  margin-bottom: var(--gap-xs);
+  transition: border-color 0.15s ease;
+}
+
+.faq-list details:hover {
+  border-color: var(--faq-accent-color);
+}
+
+.faq-list details p {
+  margin-bottom: 0.8em;
+}
+
+.faq-list details summary p {
+  margin: 0;
+
+  /* source: question text uses the summary's normal line-height, not body 1.7 */
+  line-height: inherit;
+}
+
+/* --- Question (summary) — flex layout with plus icon --- */
+.faq-list details summary {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--faq-question-padding);
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--body-font-family);
+  font-size: var(--faq-question-font-size);
+  font-weight: var(--faq-question-font-weight);
+  text-transform: none;
+  letter-spacing: normal;
+  line-height: normal;
+  color: var(--dark-color);
+  transition: background-color 0.15s ease;
+}
+
+.faq-list details summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Hover: warm background on question row */
+.faq-list details summary:hover {
+  background-color: var(--faq-hover-bg);
+}
+
+/* Open state: source keeps the question transparent (hover still tints it) */
+.faq-list details[open] summary {
+  border-radius: 15px 15px 0 0;
+}
+
+/* Plus icon → rotates 45° to × when open */
+.faq-list details summary::after {
+  content: "+";
+
+  /* source: 20px x 20px centered icon box, no extra gap beside the question text */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+
+  /* source: icon inherits the question's 600 weight */
+  font-weight: var(--faq-question-font-weight);
+
+  /* keep the icon within the 22px question line so a one-line row is 54px like the source */
+  line-height: 1;
+  color: var(--faq-accent-color);
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.faq-list details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+/* --- Answer body — smooth reveal --- */
+.faq-list details .faq-list-item-body {
+  padding: var(--faq-answer-padding);
+  color: var(--faq-answer-color);
+  font-family: var(--body-font-family);
+  line-height: 1.7;
+}
+
+.faq-list details .faq-list-item-body a {
+  color: var(--faq-accent-color);
+  text-decoration: underline;
+}
+
+/* source open answer: 16px top/bottom padding, 16px text, no divider, transparent panel */
+.faq-list details[open] .faq-list-item-body {
+  padding: var(--gap-md) var(--gap-lg);
+  font-size: var(--body-font-size);
+  background-color: transparent;
+}
+
+.faq-list details .faq-list-item-body p {
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+.faq-list details .faq-list-item-body p:last-child,
+.faq-list details .faq-list-item-body .prosemirror-editor:last-child p {
+  margin-bottom: 0;
+}

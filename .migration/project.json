@@ -1,0 +1,9 @@
+{
+  "sites": {
+    "vikaushi-site": {
+      "previewOrg": "vikaushi-org",
+      "previewSite": "vikaushi-site",
+      "contentHostUrl": "https://content.da.live/vikaushi-org/vikaushi-site/"
+    }
+  }
+}

@@ -1,74 +1,146 @@
+/* stylelint-disable no-descending-specificity -- consolidated variant file */
+
 /*
- * Copyright 2020 Adobe. All rights reserved.
- * This file is licensed to you under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License. You may obtain a copy
- * of the License at http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software distributed under
- * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR REPRESENTATIONS
- * OF ANY KIND, either express or implied. See the License for the specific language
- * governing permissions and limitations under the License.
+ * WKND Adventures - Edge Delivery Services
+ * Design system migrated from https://wknd-adventures.com/
  */
+
+@import url('brand.css');
 
 :root {
   /* colors */
-  --background-color: white;
-  --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
+  --background-color: #fff;
+  --text-color: #0f1a14;
+  --text-color-muted: #7a8a80;
+  --text-color-subtle: #3d4f45;
+  --accent-color: #e8651a;
+  --light-color: #f0ece4;
+  --dark-color: #0f1a14;
+  --cream-color: #f5f0e8;
+  --forest-color: #1a3a2e;
+  --border-color: #c8c2b8;
+  --border-color-light: #ddd8cf;
 
   /* fonts */
-  --body-font-family: roboto, roboto-fallback, sans-serif;
-  --heading-font-family: roboto-condensed, roboto-condensed-fallback, sans-serif;
+  --body-font-family: 'Instrument Sans', instrument-sans-fallback, sans-serif;
+  --heading-font-family: syncopate, syncopate-fallback, sans-serif;
 
-  /* body sizes */
-  --body-font-size-m: 22px;
-  --body-font-size-s: 19px;
-  --body-font-size-xs: 17px;
+  /* body sizes (mobile-first) */
+  --body-font-size: 16px;
+  --body-font-size-m: 16px;
+  --body-font-size-s: 14px;
+  --body-font-size-xs: 12px;
 
-  /* heading sizes */
-  --heading-font-size-xxl: 55px;
-  --heading-font-size-xl: 44px;
-  --heading-font-size-l: 34px;
-  --heading-font-size-m: 27px;
-  --heading-font-size-s: 24px;
-  --heading-font-size-xs: 22px;
+  /* heading sizes (mobile-first) */
+  --heading-font-size-xxl: 32px;
+  --heading-font-size-xl: 28px;
+  --heading-font-size-l: 22px;
+  --heading-font-size-m: 18px;
+  --heading-font-size-s: 16px;
+  --heading-font-size-xs: 14px;
+
+  /* spacing */
+  --section-padding: 32px 0;
+  --container-max-width: 1200px;
+  --container-narrow-max-width: 768px;
+  --container-padding: 0 16px;
+  --container-padding-inline: 16px;
+  --gap-xs: 12px;
+  --gap-sm: 8px;
+  --gap-md: 16px;
+  --gap-lg: 24px;
+  --gap-xl: 32px;
+  --gap-2xl: 48px;
+  --gap-3xl: 64px;
 
   /* nav height */
   --nav-height: 64px;
+
+  /* buttons */
+  --button-font-family: syncopate, syncopate-fallback, sans-serif;
+  --button-font-size: 14px;
+  --button-font-weight: 700;
+  --button-letter-spacing: 0.98px;
+  --button-border-radius: 9999px;
+  --button-padding: 12px 32px;
+  --button-transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s,
+    color 0.15s, border-color 0.15s;
+  --btn-shadow: var(--accent-color);
+
+  /* links */
+  --link-color: #e8651a;
+  --link-hover-color: #c9530e;
+
+  /* transitions */
+  --transition-fast: 0.15s;
+  --transition-normal: 0.3s ease;
+
+  /* border radii */
+  --border-radius-sm: 8px;
+  --card-border-radius: 20px;
+
+  /* card shared patterns */
+  --card-hover-shadow: 0 4px 20px rgb(0 0 0 / 8%);
+  --card-hover-transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+
+  /* tag pill shared patterns — asymmetric padding optically centers uppercase text */
+  --tag-padding: 5px 8px 3px;
+  --tag-font-size: 10.4px;
+  --tag-letter-spacing: 0.52px;
+
+  /* text link (Syncopate underlined link pattern) */
+  --text-link-letter-spacing: 0.84px;
+  --text-link-underline-offset: 3px;
+
+  /* brand */
+  --logo-icon-size: 32px;
+  --brand-letter-spacing: 0.6px;
+
+  /* footer */
+  --footer-link-color: #999;
+
+  /* dark section / overlay text */
+  --text-on-dark: rgb(255 255 255 / 85%);
+  --text-on-dark-muted: rgb(255 255 255 / 55%);
+
+  /* glass card (dark section) */
+  --glass-bg: rgb(255 255 255 / 6%);
+  --glass-border: rgb(255 255 255 / 12%);
 }
 
 /* fallback fonts */
 @font-face {
-  font-family: roboto-condensed-fallback;
-  size-adjust: 88.82%;
+  font-family: instrument-sans-fallback;
+  size-adjust: 91%;
   src: local('Arial');
 }
 
 @font-face {
-  font-family: roboto-fallback;
-  size-adjust: 99.529%;
-  src: local('Arial');
+  font-family: syncopate-fallback;
+  size-adjust: 138%;
+  src: local('Arial Black'), local('Arial');
 }
 
-@media (width >= 900px) {
+/* desktop — content reflow breakpoint */
+@media (width >= 768px) {
   :root {
-    /* body sizes */
     --body-font-size-m: 18px;
     --body-font-size-s: 16px;
     --body-font-size-xs: 14px;
-
-    /* heading sizes */
-    --heading-font-size-xxl: 45px;
-    --heading-font-size-xl: 36px;
-    --heading-font-size-l: 28px;
-    --heading-font-size-m: 22px;
+    --heading-font-size-xxl: 56px;
+    --heading-font-size-xl: 40px;
+    --heading-font-size-l: 32px;
+    --heading-font-size-m: 24px;
     --heading-font-size-s: 20px;
-    --heading-font-size-xs: 18px;
+    --heading-font-size-xs: 14px;
+    --section-padding: 64px 0;
+    --container-padding: 0 24px;
+    --container-padding-inline: 24px;
+    --nav-height: 75px;
   }
 }
+
+/* --- RESET & BASE --- */
 
 body {
   display: none;
@@ -76,8 +148,8 @@ body {
   background-color: var(--background-color);
   color: var(--text-color);
   font-family: var(--body-font-family);
-  font-size: var(--body-font-size-m);
-  line-height: 1.6;
+  font-size: var(--body-font-size);
+  line-height: 1.7;
 }
 
 body.appear {
@@ -86,6 +158,9 @@ body.appear {
 
 header {
   height: var(--nav-height);
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 header .header,
@@ -98,26 +173,38 @@ footer .footer[data-block-status="loaded"] {
   visibility: visible;
 }
 
+/* --- TYPOGRAPHY --- */
+
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  margin-top: 0.8em;
-  margin-bottom: 0.25em;
+  margin-top: 0;
+  margin-bottom: var(--gap-xs);
   font-family: var(--heading-font-family);
-  font-weight: 600;
-  line-height: 1.25;
-  scroll-margin: 40px;
+  font-weight: 700;
+  line-height: 1.1;
+  scroll-margin: 96px;
+  letter-spacing: normal;
 }
 
 h1 { font-size: var(--heading-font-size-xxl); }
 h2 { font-size: var(--heading-font-size-xl); }
 h3 { font-size: var(--heading-font-size-l); }
-h4 { font-size: var(--heading-font-size-m); }
+
+h4 {
+  font-size: var(--heading-font-size-m);
+  letter-spacing: 0;
+}
+
 h5 { font-size: var(--heading-font-size-s); }
-h6 { font-size: var(--heading-font-size-xs); }
+
+h6 {
+  font-size: var(--heading-font-size-xs);
+  letter-spacing: 0.08em;
+}
 
 p,
 dl,
@@ -125,8 +212,60 @@ ol,
 ul,
 pre,
 blockquote {
-  margin-top: 0.8em;
-  margin-bottom: 0.25em;
+  margin-top: 0;
+  margin-bottom: var(--gap-md);
+}
+
+/* lists in page text — source indent 24px, 8px between items */
+main .default-content-wrapper ul,
+main .default-content-wrapper ol {
+  padding-left: var(--gap-lg);
+}
+
+main .default-content-wrapper li {
+  margin-bottom: var(--gap-sm);
+  line-height: 1.6;
+}
+
+p {
+  color: var(--text-color);
+  line-height: 1.7;
+}
+
+/* --- VERTICAL RHYTHM: Default content flow --- */
+
+/* Remove trailing margin on last child in any container */
+main .default-content-wrapper > *:last-child,
+main .section > div > *:last-child {
+  margin-bottom: 0;
+}
+
+/* Button wrappers (CTA links) get 24px top margin for breathing room */
+main .default-content-wrapper p.button-wrapper {
+  margin-top: var(--gap-lg);
+  margin-bottom: 0;
+}
+
+/* Consecutive button wrappers: only the first gets the top gap */
+main .default-content-wrapper p.button-wrapper + p.button-wrapper {
+  margin-top: 0;
+}
+
+/* Headings following body paragraphs need extra space above (article flow) —
+   but NOT when following an eyebrow (first p in container) */
+main .default-content-wrapper > :not(:first-child) + h2,
+main .default-content-wrapper > :not(:first-child) + h3 {
+  margin-top: var(--gap-2xl);
+}
+
+main .default-content-wrapper > :not(:first-child) + h4,
+main .default-content-wrapper > :not(:first-child) + h5 {
+  margin-top: var(--gap-xl);
+}
+
+/* Section heading row: 32px below before content */
+main .section > div > h2:first-child {
+  margin-bottom: var(--gap-xs);
 }
 
 code,
@@ -135,15 +274,40 @@ pre {
 }
 
 pre {
-  padding: 16px;
-  border-radius: 8px;
+  padding: var(--gap-md);
+  border-radius: var(--border-radius-sm);
   background-color: var(--light-color);
   overflow-x: auto;
   white-space: pre;
 }
 
+/* blockquote — amber left border, italic */
+blockquote {
+  border-left: 4px solid var(--accent-color);
+  margin: var(--gap-xl) 0;
+  padding: 0 0 0 var(--gap-lg);
+  font-style: italic;
+  font-size: var(--body-font-size);
+  line-height: 1.6;
+}
+
+blockquote p {
+  margin-bottom: var(--gap-sm);
+  color: var(--text-color-subtle);
+}
+
+/* article quotes: muted text like the source (beats the default paragraph color) */
+main .default-content-wrapper blockquote,
+main .default-content-wrapper blockquote p {
+  color: var(--text-color-subtle);
+}
+
+blockquote p:last-child {
+  margin-bottom: 0;
+}
+
 main > div {
-  margin: 40px 16px;
+  margin: 0;
 }
 
 input,
@@ -153,62 +317,7 @@ button {
   font: inherit;
 }
 
-/* links */
-a:any-link {
-  color: var(--link-color);
-  text-decoration: none;
-  overflow-wrap: break-word;
-}
-
-a:hover {
-  color: var(--link-hover-color);
-  text-decoration: underline;
-}
-
-/* buttons */
-a.button:any-link,
-button {
-  box-sizing: border-box;
-  display: inline-block;
-  max-width: 100%;
-  margin: 12px 0;
-  border: 2px solid transparent;
-  border-radius: 2.4em;
-  padding: 0.5em 1.2em;
-  font-family: var(--body-font-family);
-  font-style: normal;
-  font-weight: 500;
-  line-height: 1.25;
-  text-align: center;
-  text-decoration: none;
-  background-color: var(--link-color);
-  color: var(--background-color);
-  cursor: pointer;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-a.button:hover,
-a.button:focus,
-button:hover,
-button:focus {
-  background-color: var(--link-hover-color);
-  cursor: pointer;
-}
-
-button:disabled,
-button:disabled:hover {
-  background-color: var(--light-color);
-  cursor: unset;
-}
-
-a.button.secondary,
-button.secondary {
-  background-color: unset;
-  border: 2px solid currentcolor;
-  color: var(--text-color);
-}
+/* --- IMAGES --- */
 
 main img {
   max-width: 100%;
@@ -227,31 +336,378 @@ main img {
   width: 100%;
 }
 
-/* sections */
+/* --- TAG PILL: shared eyebrow / category label --- */
+
+.tag-pill {
+  display: inline-block;
+  font-family: var(--heading-font-family);
+  font-size: var(--tag-font-size);
+  font-weight: 600;
+  letter-spacing: var(--tag-letter-spacing);
+  background-color: var(--accent-color);
+  color: var(--background-color);
+  padding: var(--tag-padding);
+  border-radius: var(--button-border-radius);
+}
+
+/* --- LINKS --- */
+
+a:any-link {
+  color: var(--link-color);
+  text-decoration: none;
+  overflow-wrap: break-word;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--link-hover-color);
+  text-decoration: underline;
+}
+
+/* focus ring — accessibility */
+*:focus-visible {
+  outline: 2px solid var(--dark-color);
+  outline-offset: 2px;
+}
+
+/* --- BUTTON SYSTEM --- */
+
+/* Button wrappers — display consecutive buttons as a row */
+main p.button-wrapper {
+  display: inline-flex;
+  margin: 0 var(--gap-md) 0 0;
+}
+
+main p.button-wrapper:last-child {
+  margin-right: 0;
+}
+
+p.button-wrapper {
+  margin: 0;
+}
+
+/* Decorated buttons (via p.button-wrapper > a.button) */
+a.button:any-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  margin: 0;
+  border: 2px solid transparent;
+  border-radius: var(--button-border-radius);
+  padding: var(--button-padding);
+  font-family: var(--button-font-family);
+  font-size: var(--button-font-size);
+  font-weight: var(--button-font-weight);
+  letter-spacing: var(--button-letter-spacing);
+  line-height: 1; /* source: 14px text on a 14px line, 42px button */
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-shadow: 3px 3px 0 0 var(--btn-shadow, var(--accent-color));
+  transition: var(--button-transition);
+}
+
+a.button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 0 var(--btn-shadow, var(--accent-color));
+  text-decoration: none;
+}
+
+a.button:active {
+  transform: translate(0, 0);
+  box-shadow: 0 0 0 0 var(--btn-shadow, var(--accent-color));
+}
+
+
+/* Primary: dark bg, white text */
+a.button.primary {
+  border-color: var(--dark-color);
+  background-color: var(--dark-color);
+  color: var(--background-color);
+}
+
+/* Secondary/Ghost: transparent bg, border matches context */
+a.button.secondary {
+  border-color: var(--dark-color);
+  background-color: transparent;
+  color: var(--dark-color);
+}
+
+a.button.secondary:hover {
+  background-color: var(--dark-color);
+  color: var(--background-color);
+}
+
+/* Accent: orange bg, dark text (hero) */
+a.button.accent {
+  border-color: var(--accent-color);
+  background-color: var(--accent-color);
+  color: var(--dark-color);
+}
+
+
+/* button groups — stack on mobile */
+@media (width < 768px) {
+  .button-wrapper + .button-wrapper {
+    margin-top: var(--gap-sm);
+  }
+
+  .button-wrapper + .button-wrapper a.button,
+  .button-wrapper + .button-wrapper button.button {
+    width: 100%;
+  }
+}
+
+/* --- SECTIONS --- */
+
 main > .section {
-  margin: 40px 0;
+  margin: 0;
+  padding: var(--section-padding);
 }
 
 main > .section > div {
-  max-width: 1200px;
+  box-sizing: border-box;
+  max-width: var(--container-max-width);
   margin: auto;
-  padding: 0 24px;
+  padding: var(--container-padding);
+}
+
+/* Vertical spacing between adjacent block/content wrappers in the same section */
+main > .section > [class$="-wrapper"] + [class$="-wrapper"],
+main > .section > [class$="-wrapper"] + .default-content-wrapper,
+main > .section > .default-content-wrapper + [class$="-wrapper"] {
+  margin-top: var(--gap-2xl);
 }
 
 main > .section:first-of-type {
   margin-top: 0;
+  padding-top: 0;
 }
 
-@media (width >= 900px) {
-  main > .section > div {
-    padding: 0 32px;
-  }
+/* Hide empty sections */
+main > .section:not(:has(> *)) {
+  display: none;
 }
 
-/* section metadata */
+/* --- SECTION METADATA STYLES --- */
+
+/* Highlight / Light: beige bg */
 main .section.light,
 main .section.highlight {
   background-color: var(--light-color);
+}
+
+/* Dark: dark bg, white text */
+main > .section.dark {
+  background-color: var(--dark-color);
+  color: var(--background-color);
+
+  --btn-shadow: var(--accent-color);
+}
+
+main > .section.dark h1,
+main > .section.dark h2,
+main > .section.dark h3,
+main > .section.dark h4,
+main > .section.dark h5,
+main > .section.dark h6 {
+  color: var(--background-color);
+}
+
+main > .section.dark p:not(.tag-pill) {
+  color: var(--text-on-dark);
+}
+
+main > .section.dark a:any-link:not(.button) {
+  color: var(--accent-color);
+}
+
+/* dark section: primary button inverts to white fill + amber shadow */
+main > .section.dark a.button.primary {
+  border-color: var(--background-color);
+  background-color: var(--background-color);
+  color: var(--dark-color);
+}
+
+/* dark section: ghost button uses white outline */
+main > .section.dark a.button.secondary {
+  border-color: rgb(255 255 255 / 50%);
+  background-color: transparent;
+  color: var(--background-color);
+}
+
+main > .section.dark a.button.secondary:hover {
+  background-color: var(--background-color);
+  border-color: var(--background-color);
+  color: var(--dark-color);
+}
+
+/* dark section: focus ring uses white */
+main > .section.dark *:focus-visible {
+  outline-color: var(--background-color);
+}
+
+/* Accent: orange bg, dark text */
+main > .section.accent {
+  background-color: var(--accent-color);
+  color: var(--dark-color);
+
+  --btn-shadow: var(--background-color);
+}
+
+main > .section.accent h1,
+main > .section.accent h2,
+main > .section.accent h3,
+main > .section.accent h4,
+main > .section.accent h5,
+main > .section.accent h6 {
+  color: var(--dark-color);
+}
+
+main > .section.accent p {
+  color: var(--dark-color);
+}
+
+main > .section.accent > div > p:not(.tag-pill) {
+  font-size: 18px;
+}
+
+/* accent section: primary button uses black fill + white shadow */
+main > .section.accent a.button.primary {
+  border-color: var(--dark-color);
+  background-color: var(--dark-color);
+  color: var(--background-color);
+}
+
+main > .section.accent a.button.secondary {
+  border-color: var(--dark-color);
+  color: var(--dark-color);
+  background-color: transparent;
+}
+
+/* Secondary: light bg (kept for backward compatibility) */
+main > .section.secondary {
+  background-color: var(--light-color);
+}
+
+/* Narrow: constrains content to narrow max-width */
+main .section.narrow > div {
+  max-width: var(--container-narrow-max-width);
+}
+
+/* Center: explicit text + button centering (opt-in via section-metadata) */
+main > .section.center {
+  text-align: center;
+}
+
+main > .section.center .button-group {
+  justify-content: center;
+}
+
+main > .section.center .button-wrapper {
+  display: inline-block;
+  margin: 4px 8px;
+}
+
+/* Accent section: tag pill uses dark bg instead of accent */
+main .section.accent .tag-pill {
+  background-color: var(--dark-color);
+}
+
+/* Narrow text sections use the source's large paragraph (paragraph-lg 18px/1.6);
+   article bodies (narrow section after an article hero) keep 16px body text */
+main > .section.narrow:not(.hero-container:has(.article) + .section) .default-content-wrapper p:not(.button-wrapper, .tag-pill) {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* Lead text in dark centered CTA bands (source paragraph-lg) */
+main > .section.dark.center .default-content-wrapper p:not(.button-wrapper, .tag-pill) {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* Body paragraphs in dark/narrow sections */
+main .section.dark.narrow p:not(.tag-pill) {
+  font-size: 18px; /* source paragraph-lg at every width */
+  line-height: 1.6;
+}
+
+main .section.dark.narrow h2 {
+  margin-bottom: var(--gap-xs);
+}
+
+/* --- ARTICLE BODY --- */
+
+/* article body — narrow reading column after hero (article) */
+.hero-container:has(.article) + .section > div {
+  max-width: var(--container-narrow-max-width);
+}
+
+/* article figures — full-bleed image (source <figure>), caption in the text column */
+main {
+  overflow-x: clip;
+}
+
+.hero-container:has(.article) + .section > div > p:has(> picture),
+.hero-container:has(.article) + .section > div > p:has(> img) {
+  width: 100vw;
+  margin: var(--gap-2xl) 0 0 calc(50% - 50vw);
+}
+
+.hero-container:has(.article) + .section > div > p:has(> picture) img,
+.hero-container:has(.article) + .section > div > p:has(> img) img {
+  display: block;
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+/* image captions in article body */
+.hero-container:has(.article) + .section > div > p:has(> picture) + p,
+.hero-container:has(.article) + .section > div > p:has(> img) + p {
+  margin: 0 0 var(--gap-2xl);
+  padding-top: var(--gap-xs);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-color-muted);
+  font-style: italic;
+}
+
+@media (width >= 768px) {
+  .hero-container:has(.article) + .section > div > p:has(> picture) img,
+  .hero-container:has(.article) + .section > div > p:has(> img) img {
+    height: 520px;
+  }
+}
+
+/* --- BUTTON GROUP --- */
+
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-xs);
+  margin: var(--gap-xs) 0;
+}
+
+
+main .default-content-wrapper .button-group p.button-wrapper {
   margin: 0;
-  padding: 40px 0;
+}
+
+/* --- REDUCED MOTION — ACCESSIBILITY --- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -1,52 +1,29 @@
-/* header and nav layout */
+/* stylelint-disable no-descending-specificity */
+
+/* ----------------------------------------------------------------
+   Nav wrapper — sticky bar
+   ---------------------------------------------------------------- */
 header .nav-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   background-color: var(--background-color);
-  width: 100%;
-  z-index: 2;
-  position: fixed;
+  border-bottom: 1px solid var(--border-color-light);
 }
 
-header nav {
+header .nav-wrapper > nav {
   box-sizing: border-box;
   display: grid;
   grid-template:
-    'hamburger brand tools' var(--nav-height)
-    'sections sections sections' 1fr / auto 1fr auto;
+    'brand tools hamburger' var(--nav-height)
+    'sections sections sections' 1fr / 1fr auto auto;
   align-items: center;
-  gap: 0 24px;
+  gap: 0 var(--gap-sm);
   margin: auto;
   max-width: 1248px;
   height: var(--nav-height);
-  padding: 0 24px;
+  padding: 0 var(--gap-md);
   font-family: var(--body-font-family);
-}
-
-header nav[aria-expanded='true'] {
-  grid-template:
-    'hamburger brand' var(--nav-height)
-    'sections sections' 1fr
-    'tools tools' var(--nav-height) / auto 1fr;
-  overflow-y: auto;
-  min-height: 100dvh;
-}
-
-@media (width >= 900px) {
-  header .nav-wrapper {
-    position: relative;
-  }
-
-  header nav {
-    display: flex;
-    justify-content: space-between;
-    gap: 0 32px;
-    max-width: 1264px;
-    padding: 0 32px;
-  }
-
-  header nav[aria-expanded='true'] {
-    min-height: 0;
-    overflow: visible;
-  }
 }
 
 header nav p {
@@ -58,7 +35,17 @@ header nav a:any-link {
   color: currentcolor;
 }
 
-/* hamburger */
+header nav[aria-expanded='true'] {
+  grid-template:
+    'brand tools hamburger' var(--nav-height)
+    'sections sections sections' 1fr / 1fr auto auto;
+  overflow-y: auto;
+  min-height: 100dvh;
+}
+
+/* ----------------------------------------------------------------
+   Hamburger
+   ---------------------------------------------------------------- */
 header nav .nav-hamburger {
   grid-area: hamburger;
   height: 22px;
@@ -72,11 +59,12 @@ header nav .nav-hamburger button {
   border: 0;
   border-radius: 0;
   padding: 0;
-  background-color: var(--background-color);
+  background-color: transparent;
   color: inherit;
   overflow: initial;
   text-overflow: initial;
   white-space: initial;
+  cursor: pointer;
 }
 
 header nav .nav-hamburger-icon,
@@ -132,31 +120,65 @@ header nav[aria-expanded='true'] .nav-hamburger-icon::after {
   transform: rotate(-45deg);
 }
 
-@media (width >= 900px) {
-  header nav .nav-hamburger {
-    display: none;
-    visibility: hidden;
-  }
-}
-
-/* brand */
+/* ----------------------------------------------------------------
+   Brand
+   ---------------------------------------------------------------- */
 header .nav-brand {
   grid-area: brand;
-  flex-basis: 128px;
-  font-size: var(--heading-font-size-s);
+  flex-basis: auto;
+  font-size: var(--body-font-size-xs);
   font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+header .nav-brand p {
+  margin: 0;
   line-height: 1;
 }
 
-header nav .nav-brand img {
-  width: 128px;
-  height: auto;
+header .nav-brand a,
+header .nav-brand-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text-color);
 }
 
-/* sections */
+header .nav-logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--logo-icon-size);
+  height: var(--logo-icon-size);
+  flex-shrink: 0;
+}
+
+header .nav-logo-icon svg,
+header .nav-logo-icon img {
+  display: block;
+  width: var(--logo-icon-size);
+  height: var(--logo-icon-size);
+}
+
+header .nav-logo-text {
+  font-family: var(--heading-font-family);
+  font-size: var(--body-font-size-xs);
+  font-weight: 700;
+  letter-spacing: var(--brand-letter-spacing);
+  line-height: 1.2;
+}
+
+/* ----------------------------------------------------------------
+   Nav sections — mobile (hidden by default)
+   ---------------------------------------------------------------- */
 header nav .nav-sections {
   grid-area: sections;
-  flex: 1 1 auto;
   display: none;
   visibility: hidden;
 }
@@ -165,108 +187,333 @@ header nav[aria-expanded='true'] .nav-sections {
   display: block;
   visibility: visible;
   align-self: start;
+  padding-top: var(--gap-md);
 }
 
-header nav .nav-sections ul {
+/* Nav menu list (wknd-import megamenu JS structure) */
+header nav .nav-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
   list-style: none;
-  padding-left: 0;
-  font-size: var(--body-font-size-s);
+  padding: 0;
+  margin: 0;
 }
 
-header nav .nav-sections ul > li {
+/* ----------------------------------------------------------------
+   Megamenu trigger buttons (wknd-import JS-driven megamenu)
+   ---------------------------------------------------------------- */
+header .nav-megamenu-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  padding: var(--gap-sm) 12px;
+  border: 0;
+  background: none;
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  line-height: normal;
   font-weight: 500;
+  color: var(--text-color);
+  cursor: pointer;
+  white-space: nowrap;
 }
 
-header nav .nav-sections ul > li > ul {
-  margin-top: 0;
+header .nav-caret {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border: 2px solid currentcolor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform var(--transition-fast);
+  margin-bottom: 2px;
 }
 
-header nav .nav-sections ul > li > ul > li {
+header .nav-megamenu-trigger[aria-expanded='true'] .nav-caret {
+  transform: rotate(-135deg);
+  margin-bottom: -2px;
+}
+
+/* ----------------------------------------------------------------
+   Megamenu panels — mobile
+   ---------------------------------------------------------------- */
+header .nav-megamenu {
+  box-sizing: border-box;
+  padding: 12px 0 12px var(--gap-md);
+}
+
+/* ----------------------------------------------------------------
+   Megamenu links
+   ---------------------------------------------------------------- */
+header .nav-megamenu-link,
+header .nav-megamenu-article-link {
+  display: block;
+  text-decoration: none;
+  color: var(--text-color);
+  padding: var(--gap-xs) 0;
+}
+
+header .nav-megamenu-link-title {
+  display: block;
+  font-weight: 600;
+  font-size: var(--body-font-size-m);
+  margin-bottom: 0;
+}
+
+header .nav-megamenu-link-desc {
+  display: block;
+  font-size: var(--body-font-size-s);
   font-weight: 400;
+  color: var(--text-color-muted);
+  line-height: 1.3;
 }
 
-@media (width >= 900px) {
+header .nav-megamenu-link:hover .nav-megamenu-link-title,
+header .nav-megamenu-article-link:hover .nav-megamenu-article-title {
+  color: var(--accent-color);
+}
+
+/* Article links (compact) */
+header .nav-megamenu-article-title {
+  display: block;
+  font-weight: 500;
+  font-size: var(--body-font-size-m);
+  margin-bottom: 0;
+}
+
+header .nav-megamenu-article-desc {
+  display: block;
+  font-size: var(--body-font-size-s);
+  font-weight: 400;
+  color: var(--text-color-muted);
+  line-height: 1.3;
+}
+
+header .nav-megamenu-label {
+  font-family: var(--heading-font-family);
+  font-size: var(--body-font-size-s);
+  font-weight: 700;
+  letter-spacing: 1.12px;
+  color: var(--text-color-muted);
+  margin: 0 0 var(--gap-sm);
+}
+
+/* ----------------------------------------------------------------
+   Tools — Subscribe CTA button
+   ---------------------------------------------------------------- */
+header nav .nav-tools {
+  grid-area: tools;
+  justify-self: end;
+}
+
+/* Subscribe button (wknd-import class-driven) */
+header .nav-subscribe:any-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  background-color: var(--dark-color);
+  color: var(--background-color);
+  border: 2px solid var(--dark-color);
+  border-radius: var(--button-border-radius);
+  font-family: var(--button-font-family);
+  font-size: var(--button-font-size);
+  font-weight: var(--button-font-weight);
+  letter-spacing: var(--button-letter-spacing);
+  text-decoration: none;
+  white-space: nowrap;
+  line-height: 1;
+  box-shadow: 3px 3px 0 0 var(--accent-color);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+header .nav-subscribe:hover:any-link {
+  background-color: var(--forest-color);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 0 var(--accent-color);
+  text-decoration: none;
+}
+
+/* ----------------------------------------------------------------
+   Desktop overrides (≥ 1024px)
+   ---------------------------------------------------------------- */
+
+/* breakpoint-exception: source site switches to the desktop nav at 1025px (max-width 1024px mobile menu) */
+@media (width >= 1024px) {
+  /* Source header keeps fixed type sizes at desktop (global tokens scale up) */
+  header .nav-wrapper > nav {
+    display: flex;
+    align-items: center;
+    gap: 0 var(--gap-lg);
+    max-width: 1200px;
+    padding: 0 var(--gap-lg);
+    height: var(--nav-height);
+  }
+
+  header .nav-logo-text {
+    font-size: 12px;
+  }
+
+  header .nav-megamenu-link-title,
+  header .nav-megamenu-article-title {
+    font-size: 16px;
+  }
+
+  header .nav-megamenu-link-desc,
+  header .nav-megamenu-article-desc,
+  header .nav-megamenu-label {
+    font-size: 14px;
+  }
+
+  header nav[aria-expanded='true'] {
+    min-height: 0;
+    overflow: visible;
+  }
+
+  header nav .nav-hamburger {
+    display: none;
+    visibility: hidden;
+  }
+
+  header .nav-subscribe:any-link {
+    padding: 12px 32px;
+    line-height: 1.2;
+  }
+
+  /* Sections visible */
   header nav .nav-sections {
     display: block;
     visibility: visible;
+    flex: 1 1 auto;
     white-space: nowrap;
   }
 
   header nav[aria-expanded='true'] .nav-sections {
     align-self: unset;
+    padding-top: 0;
   }
 
-  header nav .nav-sections .nav-drop {
-    position: relative;
-    padding-right: 16px;
-    cursor: pointer;
-  }
-
-  header nav .nav-sections .nav-drop::after {
-    content: '';
-    display: inline-block;
-    position: absolute;
-    top: 0.5em;
-    right: 2px;
-    transform: rotate(135deg);
-    width: 6px;
-    height: 6px;
-    border: 2px solid currentcolor;
-    border-radius: 0 1px 0 0;
-    border-width: 2px 2px 0 0;
-  }
-
-  header nav .nav-sections .nav-drop[aria-expanded='true']::after {
-    top: unset;
-    bottom: 0.5em;
-    transform: rotate(315deg);
-  }
-
-  header nav .nav-sections ul {
+  /* Nav menu list — flex row (wknd-import) */
+  header nav .nav-menu-list {
     display: flex;
-    gap: 24px;
-    margin: 0;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--gap-sm);
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li {
-    flex: 0 1 auto;
+  /* Megamenu trigger — pill-shaped hover */
+  header .nav-menu-item {
     position: relative;
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li > ul {
-    display: none;
-    position: relative;
+  header .nav-megamenu-trigger {
+    width: auto;
+    justify-content: flex-start;
+    font-size: 14px;
+    line-height: normal;
+    padding: var(--gap-sm) 12px;
+    border-radius: 9999px;
+    transition: background-color var(--transition-fast);
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li[aria-expanded='true'] > ul {
-    display: block;
-    position: absolute;
-    left: -24px;
-    width: 200px;
-    top: 150%;
-    padding: 16px;
+  header .nav-megamenu-trigger[aria-expanded='true'],
+  header .nav-megamenu-trigger:hover {
     background-color: var(--light-color);
-    white-space: initial;
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li > ul::before {
-    content: '';
-    position: absolute;
-    top: -8px;
-    left: 16px;
-    width: 0;
-    height: 0;
-    border-left: 8px solid transparent;
-    border-right: 8px solid transparent;
-    border-bottom: 8px solid var(--light-color);
+  /* ----------------------------------------------------------------
+     Megamenu panels — desktop dropdown (wknd-import JS structure)
+     ---------------------------------------------------------------- */
+  header .nav-megamenu {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: var(--nav-height);
+    padding: var(--gap-xl) 0;
+    background-color: var(--background-color);
+    border-top: 1px solid var(--border-color-light);
+    border-bottom: 1px solid var(--border-color-light);
+    box-shadow: 0 var(--gap-sm) var(--gap-xl) rgb(0 0 0 / 8%);
+    white-space: normal;
+    z-index: 99;
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li > ul > li {
-    padding: 8px 0;
+  header .nav-megamenu-container {
+    max-width: 1200px;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 0 var(--gap-lg);
   }
-}
 
-/* tools */
-header nav .nav-tools {
-  grid-area: tools;
+  /* Grid layouts */
+  header nav .nav-megamenu-grid {
+    display: grid;
+    gap: var(--gap-sm);
+  }
+
+  header nav .nav-megamenu-grid-three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  header nav .nav-megamenu-grid-four {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* Stories panel: pages left + articles right */
+  header .nav-megamenu-stories {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--gap-2xl);
+  }
+
+  header .nav-megamenu-pages {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-sm);
+    border-right: 1px solid var(--border-color-light);
+    padding-right: var(--gap-2xl);
+  }
+
+  header .nav-megamenu-articles {
+    padding-left: 0;
+  }
+
+  header .nav-megamenu-article-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap-sm);
+  }
+
+  /* Link hover effect */
+  header .nav-megamenu-link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-sm);
+    padding: var(--gap-xs) var(--gap-md);
+    border-radius: var(--border-radius-sm);
+    min-width: 0;
+    transition: background-color var(--transition-fast);
+  }
+
+  header .nav-megamenu-link:hover {
+    background-color: var(--light-color);
+  }
+
+  header .nav-megamenu-article-link {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: var(--gap-xs) var(--gap-md);
+    border-radius: var(--border-radius-sm);
+    min-width: 0;
+    transition: background-color var(--transition-fast);
+  }
+
+  header .nav-megamenu-article-link:hover {
+    background-color: var(--light-color);
+  }
+
 }
