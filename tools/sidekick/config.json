@@ -1,13 +1,13 @@
 {
-    "project": "vikaushi-site-gdrive",
-    "plugins": [
-      {
-        "id": "library",
-        "title": "Library",
-        "environments": ["edit"],
-        "url": "/tools/sidekick/library.html",
-        "includePaths": ["**"]
-      }
-    ]
-  }
-  
+  "project": "vikaushi-site-gdrive",
+  "editUrlPattern": "https://da.live/canvas#/{{org}}/{{site}}{{pathname}}",
+  "plugins": [
+    {
+      "id": "library",
+      "title": "Library",
+      "environments": ["edit"],
+      "url": "/tools/sidekick/library.html",
+      "includePaths": ["**"]
+    }
+  ]
+}
