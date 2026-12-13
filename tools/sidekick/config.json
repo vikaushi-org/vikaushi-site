@@ -2,7 +2,8 @@
   "editUrlPattern": "https://da.live/canvas#/{{org}}/{{site}}{{pathname}}",
   "access": {
     "allow": [
-      "vikaushi@adobe.com"
+      "vikaushi@adobe.com",
+      "vineet.kaushik.mca@gmail.com"
     ]
   }
 }
