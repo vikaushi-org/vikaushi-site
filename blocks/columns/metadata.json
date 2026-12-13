@@ -1,0 +1,35 @@
+{
+  "variantName": "columns",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "heading + list + text",
+    "purpose": "Multi-column layout; image-only columns get columns-img-col, other columns get columns-text-col"
+  },
+  "contentPattern": {
+    "structure": "one row with two or more cells; a cell holding only an image becomes the image column, other cells hold headings, lists, text and links"
+  },
+  "options": [
+    {
+      "class": "columns-about",
+      "label": "About (image + text intro)"
+    },
+    {
+      "class": "columns-promo",
+      "label": "Promo (narrow promo cards with CTA)"
+    },
+    {
+      "class": "columns-pullquote",
+      "label": "Pullquote (list column + dark pull-quote panel)"
+    }
+  ],
+  "memberVariantIds": [
+    "v_f21277a73825"
+  ],
+  "usage": "Authored as \"Columns (columns-about)\", \"Columns (columns-promo)\" or \"Columns (columns-pullquote)\". The catalog variant (heading + list + text sidebar on blog articles) is columns-pullquote.",
+  "reuseGuidance": "Pick the variant matching the layout; columns-promo narrows its wrapper via :has()."
+}

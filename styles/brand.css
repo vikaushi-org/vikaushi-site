@@ -1,0 +1,15 @@
+/*
+ * WKND Adventures brand tokens — verified against https://wknd-adventures.com/
+ * (computed styles, 1440px). styles.css keeps the full design system and may
+ * refine these values; brand.css holds the source-verified brand basics.
+ */
+:root {
+  --body-font-family: 'Instrument Sans', instrument-sans-fallback, sans-serif;
+  --heading-font-family: syncopate, syncopate-fallback, sans-serif;
+  --background-color: #fff;
+  --text-color: #0f1a14;
+  --light-color: #f0ece4;
+  --dark-color: #0f1a14;
+  --accent-color: #e8651a;
+  --container-max-width: 1200px;
+}

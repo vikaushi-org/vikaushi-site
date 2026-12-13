@@ -1,24 +1,41 @@
+/* stylelint-disable no-descending-specificity -- consolidated variant file */
+
+/* Hero block — base (full-bleed overlay) + variants (article) */
+
+/* Shared: full-bleed container — no section padding on hero */
+main > .hero-container {
+  padding: 0;
+}
+
 .hero-container .hero-wrapper {
   max-width: unset;
   padding: 0;
 }
 
-.hero {
-  position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
-}
+/* ===== Base hero (full-bleed overlay with gradient) ===== */
 
-.hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
+/* Set hero button shadow color — black on hero (over image) */
+.hero {
+  --btn-shadow: var(--dark-color);
+
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  /* source: 65vh border-box at every width; padding lives on .hero-content */
+  min-height: 65vh;
+  padding: 0;
+  overflow: hidden;
+
+  /* block itself carries body text color (as source); content column sets on-dark text */
+  color: var(--text-color);
 }
 
 .hero picture {
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   inset: 0;
   object-fit: cover;
   box-sizing: border-box;
@@ -30,8 +47,344 @@
   height: 100%;
 }
 
+/* overlay gradient — bottom-to-top for text readability */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(0deg, rgb(0 0 0 / 75%) 0%, rgb(0 0 0 / 45%) 40%, rgb(0 0 0 / 25%));
+  pointer-events: none;
+}
+
+.hero > div {
+  position: relative;
+  z-index: 2;
+  max-width: var(--container-max-width);
+  width: 100%;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.hero h1,
+.hero h2,
+.hero h3,
+.hero h4,
+.hero h5,
+.hero h6 {
+  color: var(--background-color);
+  margin-bottom: var(--gap-lg);
+  text-shadow: 0 1px 3px rgb(0 0 0 / 35%);
+}
+
+.hero h1 {
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  max-width: 608px;
+}
+
+.hero p:not(.tag-pill) {
+  color: var(--text-on-dark);
+  font-size: var(--body-font-size-m);
+  line-height: 1.6;
+  max-width: 608px;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 35%);
+}
+
+/* eyebrow pill — uses .tag-pill utility, adds hero-specific overrides */
+.hero .tag-pill {
+  margin-bottom: var(--gap-md);
+  line-height: 1.6;
+  text-shadow: none;
+}
+
+/* lead paragraph — after h1 */
+.hero > div > h1 + p {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text-on-dark);
+  max-width: 608px;
+  margin-bottom: var(--gap-lg);
+}
+
+/* button group — higher specificity to override .section.dark .button-group centering */
+.section .hero .button-group {
+  justify-content: flex-start;
+
+  /* source: flex gap 16px between buttons, no wrapper margin */
+  gap: var(--gap-md);
+}
+
+.hero .button-wrapper {
+  display: inline-block;
+  margin-right: 0;
+}
+
+.hero .button-wrapper:last-child {
+  margin-right: 0;
+}
+
+/*
+ * Hero buttons — must override the global reset (main a.button:any-link)
+ * which strips padding, border-radius, box-shadow, font-size, etc.
+ * Specificity of reset: 0,2,1 — we use main .hero a.button:any-link (0,3,1)
+ */
+main .hero a.button:any-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--button-border-radius);
+
+  /* source: 12px 32px padding + 14px line box = 42px tall */
+  padding: 12px 32px;
+  font-family: var(--button-font-family);
+  font-size: var(--button-font-size);
+  font-weight: var(--button-font-weight);
+  letter-spacing: var(--button-letter-spacing);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 0 var(--btn-shadow, var(--dark-color));
+  transition: var(--button-transition);
+}
+
+main .hero a.button:any-link:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 0 var(--btn-shadow, var(--dark-color));
+  text-decoration: none;
+}
+
+main .hero a.button:any-link:active {
+  transform: translateY(0);
+  box-shadow: 0 0 0 var(--btn-shadow, var(--dark-color));
+}
+
+/* primary button on hero (source .button) — white fill, dark text, orange shadow */
+main .hero a.button.primary:any-link {
+  --btn-shadow: var(--accent-color);
+
+  background: var(--background-color);
+  border: 2px solid var(--background-color);
+  color: var(--dark-color);
+}
+
+/* accent button on hero (source .accent-button) — orange fill, dark text, dark shadow */
+main .hero a.button.accent:any-link {
+  --btn-shadow: var(--dark-color);
+
+  background: var(--accent-color);
+  border: 2px solid var(--accent-color);
+  color: var(--dark-color);
+}
+
+/* secondary button on hero — white outline, dark shadow */
+main .hero a.button.secondary:any-link {
+  background: transparent;
+  border: 2px solid rgb(255 255 255 / 50%);
+  color: var(--background-color);
+}
+
+main .hero a.button.secondary:any-link:hover {
+  border-color: var(--accent-color);
+  background-color: var(--accent-color);
+  color: var(--dark-color);
+}
+
+@media (width < 768px) {
+  .section .hero .button-group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--gap-sm);
+  }
+
+  .hero .button-wrapper {
+    margin-right: 0;
+  }
+
+  main .hero a.button:any-link {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (width >= 768px) {
+  .hero p:not(.tag-pill) {
+    font-size: 20px;
+  }
+
+  .hero h1 {
+    font-size: var(--heading-font-size-xxl);
+    letter-spacing: -1.12px;
+  }
+}
+
+/* ===== Hero Article variant ===== */
+.hero.article {
+  /* source: min-height 55vh at every width (content can make it taller) */
+  min-height: 55vh;
+}
+
+.hero.article p:not(.tag-pill) {
+  font-size: inherit;
+  line-height: inherit;
+  max-width: none;
+  margin: 0;
+}
+
+/* breadcrumbs — reset eyebrow styles from base */
+.hero.article > div > p:first-child {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+  color: var(--text-on-dark);
+  margin-bottom: var(--gap-xl);
+}
+
+.hero.article a {
+  color: rgb(255 255 255 / 70%);
+  font-size: var(--body-font-size-s);
+}
+
+/* tag line — "Expedition · Americas · Hiking" (non-pill, text-only) */
+.hero.article > div > p:nth-child(2) {
+  font-family: var(--heading-font-family);
+  font-size: var(--tag-font-size);
+  font-weight: 600;
+  letter-spacing: var(--tag-letter-spacing);
+  color: var(--accent-color);
+  margin-bottom: var(--gap-md);
+}
+
+/* em-wrapped tag pills — uses .tag-pill utility, adds hero article overrides */
+.hero.article .tag-pill {
+  font-style: normal;
+  margin-right: var(--gap-sm);
+  margin-bottom: var(--gap-md);
+}
+
+/* author avatar — paragraph right after h1 containing only an img */
+.hero.article > div > h1 + p > img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgb(255 255 255 / 30%);
+}
+
+/* fallback: attribute-based avatar detection */
+.hero.article img[width="44"],
+.hero.article img[alt*="avatar"] {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgb(255 255 255 / 30%);
+}
+
+/* author name */
+.hero.article > div > h1 + p + p {
+  font-weight: 700;
+  color: var(--background-color);
+  margin-top: var(--gap-sm);
+}
+
+/* author date/read time */
+.hero.article > div > h1 + p + p + p {
+  color: var(--text-on-dark-muted);
+  font-size: var(--body-font-size-s);
+}
+
+
+/* ===== Source-measured layout fixes (additive) ===== */
+
+.hero .hero-content {
+  box-sizing: border-box;
+  padding: var(--gap-xl) var(--gap-md);
+  color: var(--text-on-dark);
+}
+
+/* lead paragraph — 20px / 32px at all widths (beats .hero p:not(.tag-pill) on mobile) */
+.hero p.hero-lead {
+  font-size: 20px;
+  line-height: 1.6;
+  max-width: 608px;
+}
+
+/* article: title spans the full container; pill sits 16px above it */
+.hero.article h1 {
+  max-width: none;
+}
+
+/* first-paragraph tag pill: undo the breadcrumb reset so the .tag-pill utility applies */
+main .hero.article p.tag-pill {
+  font-family: var(--heading-font-family);
+  font-size: var(--tag-font-size);
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: var(--tag-letter-spacing);
+  color: var(--background-color);
+  margin-bottom: var(--gap-md);
+}
+
+/* author byline row — divider, 80px avatar, name + date stacked */
+.hero .hero-author {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-xs);
+  margin-bottom: var(--gap-lg);
+  padding-top: var(--gap-xs);
+  border-top: 1px solid rgb(255 255 255 / 30%);
+}
+
+.hero .hero-author-avatar picture {
+  position: static;
+  display: block;
+}
+
+.hero .hero-author-avatar img {
+  display: block;
+  box-sizing: border-box;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.hero .hero-author-meta strong {
+  font-weight: inherit;
+  color: var(--background-color);
+}
+
+/* source byline name: 16px / 1.6, 700, 0.02em, solid white at every width */
+.hero.article .hero-author-meta p:not(.tag-pill):has(strong) {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--background-color);
+}
+
+/* source byline meta: 14px / 1.6, 500, 0.03em, 70% white at every width */
+.hero.article .hero-author-meta p:not(.tag-pill, :has(strong)) {
+  color: rgb(255 255 255 / 70%);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+}
+
 @media (width >= 900px) {
-  .hero {
-    padding: 40px 32px;
+  .hero .hero-content {
+    padding: var(--gap-3xl) var(--gap-lg);
+  }
+
+  .hero h1 {
+    max-width: 832px;
   }
 }

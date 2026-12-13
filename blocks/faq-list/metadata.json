@@ -1,0 +1,22 @@
+{
+  "variantName": "faq-list",
+  "baseBlock": "accordion",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "button",
+    "purpose": "Expandable FAQ items built on native details/summary with animated open and close"
+  },
+  "contentPattern": {
+    "structure": "one row per question: question cell (becomes summary) + answer cell (becomes faq-list-item-body)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_88538a6be52c"
+  ],
+  "usage": "Authored as \"Faq List\".",
+  "reuseGuidance": "Use for question/answer lists; each row must have exactly a question and an answer cell."
+}

@@ -1,0 +1,32 @@
+{
+  "variantName": "hero",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "large",
+    "structure": "image",
+    "purpose": "Full-bleed overlay hero: background image with gradient overlay and content (eyebrow tag pill, h1, text, CTA buttons)"
+  },
+  "contentPattern": {
+    "structure": "row 1: image (picture or img in p), becomes the background; row 2: content cell (eyebrow paragraph tag pill, h1, intro text, CTA links)"
+  },
+  "options": [
+    {
+      "class": "article",
+      "label": "Article (blog post hero with breadcrumbs, tag pills and author avatar)"
+    },
+    {
+      "class": "red",
+      "label": "Red (Covered by the existing block; catalog naming alias only, no CSS: the base landing-page hero with orange eyebrow pill and CTA)"
+    }
+  ],
+  "memberVariantIds": [
+    "v_574ebfc715de",
+    "v_e3f92ab9d897"
+  ],
+  "usage": "Authored as \"Hero\" (landing, hub and info pages) or \"Hero (article)\" (blog posts). The catalog \"red\" variant is the base hero; the orange comes from the accent-colour eyebrow pill and button.",
+  "reuseGuidance": "Use the base hero for landing pages and hero (article) for blog posts. Do not add a \"red\" class."
+}

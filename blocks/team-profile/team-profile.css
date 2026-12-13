@@ -1,0 +1,114 @@
+/* stylelint-disable no-descending-specificity */
+
+/* Team Profile block — circular avatar + name/role + bio layout */
+
+.team-profile > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+}
+
+/* avatar column — shrinks to its content like the source profile column */
+.team-profile .team-profile-avatar {
+  align-self: flex-start;
+  max-width: 176px;
+  line-height: 0;
+}
+
+.team-profile .team-profile-avatar p {
+  margin: 0;
+}
+
+/* profile avatar — 128px amber ring (3px) around a 122px photo */
+.team-profile .team-profile-avatar picture {
+  display: block;
+  box-sizing: border-box;
+  width: 128px;
+  height: 128px;
+  border: 3px solid var(--accent-color);
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.team-profile .team-profile-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* fallback when the image is not wrapped in a picture element */
+.team-profile .team-profile-avatar :not(picture) > img {
+  box-sizing: border-box;
+  width: 128px;
+  height: 128px;
+  border: 3px solid var(--accent-color);
+  border-radius: 50%;
+}
+
+/* profile name — Syncopate heading font (the avatar paragraph without an image or role) */
+.team-profile .team-profile-avatar p:not(:has(picture, img, em)) {
+  font-family: var(--heading-font-family);
+  font-size: 20px;
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-top: var(--gap-md);
+  margin-bottom: var(--gap-md);
+}
+
+/* profile role */
+.team-profile em {
+  font-style: normal;
+  color: var(--text-color-muted);
+  font-size: var(--body-font-size-s);
+}
+
+/* role line under the name in the avatar column (source paragraph-sm, muted) */
+.team-profile .team-profile-avatar p:has(em) {
+  margin: 0 0 var(--gap-md);
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-color-muted);
+}
+
+.team-profile .team-profile-avatar p:has(em) em {
+  font-size: inherit;
+}
+
+/* bio paragraphs */
+.team-profile .team-profile-text p {
+  color: var(--text-color-muted);
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: var(--gap-md);
+}
+
+@media (width >= 768px) {
+  /* desktop: avatar left, text right */
+  .team-profile > div {
+    display: flex;
+    flex-direction: row;
+    gap: var(--gap-md);
+    align-items: flex-start;
+  }
+
+  /* Offset matches the source's zero-width spacer column plus its gap */
+  .tabs-container .team-profile > div {
+    padding-left: var(--gap-md);
+  }
+
+  .team-profile .team-profile-avatar {
+    flex: 0 0 176px;
+    width: 176px;
+    max-width: none;
+  }
+
+  .team-profile .team-profile-text {
+    flex: 1 1 min(768px, 100%);
+    max-width: min(768px, 100%);
+    min-width: 0;
+    padding-top: 0;
+  }
+}

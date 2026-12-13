@@ -1,3 +1,8 @@
+/* stylelint-disable no-descending-specificity -- consolidated variant file */
+
+/* Columns block — base + variants (columns-about, columns-promo, columns-pullquote) */
+
+/* ===== Base columns ===== */
 .columns > div {
   display: flex;
   flex-direction: column;
@@ -19,15 +24,262 @@
   display: block;
 }
 
-@media (width >= 900px) {
+@media (width >= 768px) {
   .columns > div {
     align-items: center;
     flex-direction: unset;
-    gap: 24px;
+    gap: var(--gap-lg);
   }
 
   .columns > div > div {
     flex: 1;
     order: unset;
+  }
+}
+
+/* ===== Columns About variant ===== */
+
+/* Mobile (source 375px): text first, photo below, 32px gaps, 18px/28.8px copy */
+.columns.columns-about > div {
+  gap: var(--gap-xl);
+}
+
+/* keep authored order (text, then photo) instead of the base image-first order */
+.columns.columns-about > div > .columns-img-col {
+  order: 1;
+}
+
+.columns.columns-about .columns-text-col h2 {
+  margin-bottom: var(--gap-xl);
+}
+
+.columns.columns-about .columns-text-col p {
+  color: var(--text-color-muted);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* Image column: rounded, fixed 360px tall on mobile like the original */
+.columns.columns-about .columns-img-col img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  border-radius: var(--card-border-radius);
+  display: block;
+}
+
+@media (width >= 768px) {
+  .columns.columns-about > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap-3xl);
+    align-items: start;
+  }
+
+  .columns.columns-about > div > div,
+  .columns.columns-about > div > .columns-img-col {
+    order: unset;
+  }
+
+  .columns.columns-about .columns-text-col h2 {
+    margin-bottom: var(--gap-xs);
+  }
+
+  .columns.columns-about .columns-text-col p {
+    font-size: var(--body-font-size-m);
+  }
+
+  .columns.columns-about .columns-img-col img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* ===== Columns Promo variant ===== */
+
+/* narrow container override via :has() */
+.columns-wrapper:has(.columns-promo) {
+  max-width: var(--container-narrow-max-width);
+}
+
+/* row = grid of promo cards */
+.columns.columns-promo > div {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap-lg);
+}
+
+/* each cell = promo card */
+.columns.columns-promo > div > div {
+  padding: var(--gap-lg);
+  background-color: var(--background-color);
+  border: 1px solid var(--border-color-light);
+  border-radius: var(--card-border-radius);
+  transition: var(--card-hover-transition);
+}
+
+.columns.columns-promo > div > div:hover {
+  background-color: var(--cream-color);
+  border-color: var(--border-color);
+  box-shadow: var(--card-hover-shadow);
+}
+
+/* eyebrow — em wrapper */
+.columns.columns-promo em {
+  display: inline-block;
+  font-style: normal;
+  font-family: var(--heading-font-family);
+  font-size: var(--body-font-size-s);
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: var(--accent-color);
+}
+
+.columns.columns-promo h3 {
+  margin-bottom: var(--gap-xs);
+}
+
+.columns.columns-promo p {
+  color: var(--text-color-muted);
+  font-size: var(--body-font-size-m);
+  line-height: 1.6;
+}
+
+/* ghost button link */
+.columns.columns-promo a:any-link {
+  display: inline-block;
+  font-family: var(--button-font-family);
+  font-size: var(--button-font-size);
+  font-weight: var(--button-font-weight);
+  letter-spacing: var(--button-letter-spacing);
+  line-height: 1; /* source: single-line 42px button */
+  white-space: nowrap;
+  max-width: 100%;
+  box-sizing: border-box;
+  text-decoration: none;
+  padding: var(--button-padding);
+  background-color: transparent;
+  color: var(--dark-color);
+  border: 2px solid var(--dark-color);
+  border-radius: var(--button-border-radius);
+  box-shadow: 3px 3px 0 var(--accent-color);
+  transition: var(--button-transition);
+}
+
+.columns.columns-promo a:any-link:hover {
+  background-color: var(--dark-color);
+  color: var(--background-color);
+  transform: translateY(-2px);
+  box-shadow: 5px 5px 0 var(--accent-color);
+}
+
+.columns.columns-promo a:any-link:active {
+  background-color: var(--dark-color);
+  color: var(--background-color);
+  transform: translateY(0);
+  box-shadow: 0 0 0 var(--accent-color);
+}
+
+.columns.columns-promo img {
+  display: none;
+}
+
+@media (width >= 768px) {
+  .columns.columns-promo > div {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ===== Columns Pullquote variant ===== */
+
+/* Source: 3-column grid (gear list + 2-span quote), 24px gap, centred rows */
+.columns.columns-pullquote > div {
+  gap: var(--gap-lg);
+}
+
+/* gear list column (source mobile column is inset 24px from the right) */
+.columns.columns-pullquote > div > div:first-child {
+  padding-right: var(--gap-lg);
+}
+
+.columns.columns-pullquote > div > div:first-child h3 {
+  margin-bottom: var(--gap-xs);
+  letter-spacing: normal;
+}
+
+.columns.columns-pullquote > div > div:first-child ul {
+  list-style: disc;
+  padding: 0 0 0 var(--gap-lg);
+  margin: 0;
+}
+
+.columns.columns-pullquote > div > div:first-child li {
+  padding: 0;
+  margin: 0 0 var(--gap-sm);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* pull quote column: accent rule on the left, no panel */
+.columns.columns-pullquote > div > div:last-child {
+  border-left: 4px solid var(--accent-color);
+  padding: 0 0 0 var(--gap-lg);
+  color: var(--text-color);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.columns.columns-pullquote > div > div:last-child blockquote {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.columns.columns-pullquote > div > div:last-child blockquote p {
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: 20px;
+  font-style: italic;
+  line-height: 1.4;
+  margin: 0 0 var(--gap-md);
+}
+
+.columns.columns-pullquote > div > div:last-child p {
+  margin: 0;
+}
+
+/* attribution paragraph: rebuilds the source 32px cite line (glyph 13px from
+   top); strut equals the em's so the box is the same in standards and quirks mode */
+.columns.columns-pullquote > div > div:last-child p:has(> em) {
+  padding: 10px 0 4px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* attribution (source <cite>) */
+.columns.columns-pullquote > div > div:last-child em {
+  font-family: var(--heading-font-family);
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.5;
+  letter-spacing: 1.2px;
+  color: var(--accent-color);
+}
+
+@media (width >= 768px) {
+  .columns.columns-pullquote > div {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--gap-lg);
+    align-items: center;
+  }
+
+  .columns.columns-pullquote > div > div:first-child {
+    padding-right: 0;
+  }
+
+  .columns.columns-pullquote > div > div:last-child {
+    grid-column: span 2;
   }
 }

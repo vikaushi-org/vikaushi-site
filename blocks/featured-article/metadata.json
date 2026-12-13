@@ -1,0 +1,22 @@
+{
+  "variantName": "featured-article",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "image + text + heading + link",
+    "purpose": "Single featured story: image column beside a content column with tag pill, heading, text and a Read the Story button"
+  },
+  "contentPattern": {
+    "structure": "one row: image cell (featured-article-img-col) + content cell (first paragraph tag pill, heading, excerpt, link)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_f431ca6c0b25"
+  ],
+  "usage": "Authored as \"Featured Article\".",
+  "reuseGuidance": "Use for one highlighted story; for several stories use cards (cards-article)."
+}
